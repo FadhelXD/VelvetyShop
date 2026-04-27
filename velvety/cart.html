@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart - Velvety Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#8B3A1A;
+}
+
+/* NAVBAR (SAMA INDEX) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px; /* SAMAIN */
+  background: #fff;   /* SAMAIN */
+}
+
+.logo {
+  width: 160px;
+}
+
+.navbar nav{
+display:flex;
+align-items:center;
+gap:30px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-icon{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.nav-icon img{
+width:18px;
+height:18px;
+object-fit:contain;
+}
+
+.navbar nav a,
+.navbar nav a:visited,
+.navbar nav a:active,
+.navbar nav a:hover {
+  text-decoration: none !important;
+  color: #000;
+}
+
+/* CONTAINER */
+.container{
+padding:40px 60px;
+}
+
+/* TITLE */
+.title{
+color:white;
+font-size:28px;
+margin-bottom:20px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+}
+
+/* CARD */
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* QTY */
+.qty{
+margin-top:10px;
+}
+
+.qty button{
+background:#FF3B3B;
+color:white;
+border:none;
+padding:6px 12px;
+cursor:pointer;
+border-radius:6px;
+margin-right:5px;
+}
+
+/* PRICE */
+.price{
+color:#FF3B3B;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* SUMMARY */
+.summary{
+background:white;
+padding:25px;
+border-radius:15px;
+position:sticky;
+top:20px;
+}
+
+/* INPUT */
+input, select{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:12px;
+background:#FF3B3B;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+}
+
+.btn:hover{
+background:#cc2f2f;
+}
+
+/* EMPTY */
+.empty{
+background:white;
+padding:20px;
+border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR FIX -->
+<header class="navbar">
+<img src="assets/images/misc/Logo Velvety Shop.png" class="logo">
+
+<nav>
+<a href="index.html">Home</a>
+<a href="order.html">Riwayat</a>
+
+<a href="account.html" class="nav-icon">
+<img src="assets/icons/user.png">
+<span id="usernameText">My Account</span>
+</a>
+
+<a href="cart.html" class="nav-icon">
+<img src="assets/icons/cart.png">
+<span>Cart</span>
+</a>
+
+<a href="logout.html" id="logoutBtn" class="nav-icon" style="display:none;">
+  <i class="fa-solid fa-right-from-bracket"></i>
+  <span>Logout</span>
+</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="title">Cart Anda</div>
+
+<div class="grid">
+
+<div id="cartItems"></div>
+
+<div class="summary">
+
+<h3 id="total">Rp 0</h3>
+
+<select id="payment">
+<option value="">-- Pilih Pembayaran --</option>
+<option>DANA</option>
+<option>OVO</option>
+<option>GOPAY</option>
+<option>BCA</option>
+</select>
+
+<button class="btn" onclick="checkout()">Checkout</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ================= LOGIN ================= */
+const user = localStorage.getItem("login");
+if(user){
+document.getElementById("usernameText").innerText = user;
+document.getElementById("logoutBtn").style.display = "flex";
+}
+
+/* ================= CART ================= */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart(){
+const container = document.getElementById("cartItems");
+container.innerHTML = "";
+
+let total = 0;
+
+if(cart.length === 0){
+container.innerHTML = `<div class="empty">Keranjang kosong</div>`;
+document.getElementById("total").innerText = "Rp 0";
+return;
+}
+
+cart.forEach((item,i)=>{
+let subtotal = item.price * item.qty;
+total += subtotal;
+
+container.innerHTML += `
+<div class="card">
+<h4>${item.name}</h4>
+
+<div class="qty">
+<button onclick="minus(${i})">-</button>
+${item.qty}
+<button onclick="plus(${i})">+</button>
+</div>
+
+<p class="price">Rp ${subtotal.toLocaleString()}</p>
+</div>
+`;
+});
+
+document.getElementById("total").innerText = "Rp " + total.toLocaleString();
+}
+
+/* ================= QTY ================= */
+function plus(i){
+cart[i].qty++;
+save();
+}
+
+function minus(i){
+if(cart[i].qty > 1){
+cart[i].qty--;
+}else{
+cart.splice(i,1);
+}
+save();
+}
+
+function save(){
+localStorage.setItem("cart", JSON.stringify(cart));
+renderCart();
+}
+
+function checkout(){
+
+if(cart.length === 0){
+alert("Cart kosong!");
+return;
+}
+
+let payment = document.getElementById("payment").value;
+
+if(payment === ""){
+alert("Pilih pembayaran!");
+return;
+}
+
+/* ambil order lama */
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+/* masukkan cart ke orders */
+cart.forEach(item=>{
+orders.push({
+name: item.name,
+price: item.price,
+qty: item.qty,
+customer: item.customer, // dari index
+address: item.address,   // dari index
+payment: payment,
+date: new Date().toLocaleString()
+});
+});
+
+/* simpan */
+localStorage.setItem("orders", JSON.stringify(orders));
+
+/* kosongkan cart */
+localStorage.removeItem("cart");
+
+alert("Checkout berhasil!");
+
+window.location.href = "order.html";
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>

@@ -231,3 +231,13 @@ function scrollToProducts() {
     behavior: "smooth"
   });
 }
+
+const user = localStorage.getItem("login");
+const usernameText = document.getElementById("usernameText");
+const logoutBtn = document.getElementById("logoutBtn");
+
+// kalau sudah login
+if(user){
+  usernameText.innerText = user;   // tampilkan nama
+  logoutBtn.style.display = "flex"; // munculin logout
+}

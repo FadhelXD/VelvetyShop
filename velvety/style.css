@@ -32,19 +32,18 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 25px 80px;
-  background: #E6E6E6;
+  padding: 18px 40px; /* SAMAIN */
+  background: #fff;   /* SAMAIN */
 }
 
 .logo {
   width: 160px;
 }
 
-.navbar nav a {
-  margin-left: 30px;
-  text-decoration: none;
-  color: #000;
-  font-weight: 500;
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
 }
 
 /* ICON NAVBAR */
@@ -71,7 +70,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 100px 50px 180px;
+  padding: 300px 100px 280px;
   background: #f5e1c800;
   overflow: hidden;
 }
@@ -778,4 +777,23 @@ body {
 
   text-align: center;
   position: relative;
+}
+
+.modal-box input{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.modal-box button{
+  margin-top:15px;
+  width:100%;
+  padding:10px;
+  background:#FF3B3B;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
 }

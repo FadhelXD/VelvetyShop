@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvety Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- ICON -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* NAVBAR FIX */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px; /* SAMAIN */
+  background: #fff;   /* SAMAIN */
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* LINK BIASA */
+.navbar nav a {
+  text-decoration: none;
+  color: #000;
+  font-size: 15px;
+}
+
+/* ICON MENU (ACCOUNT & CART) */
+.nav-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ICON SIZE FIX */
+.nav-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* PAGINATION BULAT */
+/* PAGINATION FIX */
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-top:50px;
+}
+
+/* ANGKA */
+.page{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#eee;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:13px;
+  transition:0.2s;
+}
+
+/* ACTIVE */
+.page.active{
+  background:#FF3B3B;
+  color:#fff;
+  font-weight:600;
+}
+
+/* ARROW */
+.page-btn{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#e0e0e0;
+  color:#666;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+/* HOVER */
+.page:hover,
+.page-btn:hover{
+  background:#FF3B3B;
+  color:white;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.modal-box{
+background:white;
+padding:25px;
+border-radius:15px;
+width:400px;
+}
+
+.close{
+cursor:pointer;
+float:right;
+font-size:20px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hero-btn a {
+  text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+<img src="assets/images/misc/Logo Velvety Shop.png" class="logo">
+
+<nav>
+<a href="index.html">Home</a>
+<a href="order.html">Riwayat</a>
+
+<a href="account.html" class="nav-icon">
+<img src="assets/icons/user.png">
+<span id="usernameText">My Account</span>
+</a>
+
+<a href="cart.html" class="nav-icon">
+<img src="assets/icons/cart.png">
+<span>Cart</span>
+</a>
+<a href="logout.html" id="logoutBtn" class="nav-icon" style="display:none;">
+  <i class="fa-solid fa-right-from-bracket"></i>
+  <span>Logout</span>
+</a>
+</nav>
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-text">
+    <h1>Yummy sweeties delivered to your dining table!</h1>
+
+    <p>Try our most popular signature cupcakes and taste the difference!</p>
+
+    <div class="hero-btn">
+      <a href="#about" class="btn-outline">READ ME</a>
+      <a href="#products" class="btn-primary">ORDER NOW ></a>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="assets/images/hero/Heroimg.png">
+  </div>
+
+</section>
+
+<!-- SLIDER -->
+<section class="specials">
+<h2>This Week’s Specials</h2>
+
+<div class="slider">
+<img src="assets/images/banners/Banner1.png" class="slide active">
+<img src="assets/images/banners/Banner2.png" class="slide">
+<img src="assets/images/banners/Banner3.png" class="slide">
+
+<div class="slider-pagination">
+<span class="dot active" onclick="moveSlide(0)"></span>
+<span class="dot" onclick="moveSlide(1)"></span>
+<span class="dot" onclick="moveSlide(2)"></span>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+<h2>Diskon Hari Ini!</h2>
+
+<div class="grid" id="productGrid"></div>
+
+<div class="pagination">
+
+<button class="page-btn" onclick="prevPage()">
+<i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<span class="page active" onclick="changePage(1)">1</span>
+<span class="page" onclick="changePage(2)">2</span>
+<span class="page" onclick="changePage(3)">3</span>
+
+<button class="page-btn" onclick="nextPage()">
+<i class="fa-solid fa-chevron-right"></i>
+</button>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="orderModal" class="modal">
+<div class="modal-box">
+<span class="close" onclick="closeModal()">✕</span>
+<h3 id="modalTitle"></h3>
+<p id="modalPrice"></p>
+<button onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<!-- LOGIN ALERT -->
+<div id="loginAlert" class="modal">
+  <div class="modal-box">
+
+    <!-- CLOSE BUTTON -->
+    <span class="close" onclick="closeLoginAlert()">✕</span>
+
+    <h3 style="margin-bottom:10px;">Login Dulu</h3>
+    <p style="margin-bottom:15px; color:#666;">
+      Kamu harus login sebelum melakukan pembelian
+    </p>
+
+    <!-- BUTTON -->
+    <button class="btn-login" onclick="goToLogin()">
+      Login Sekarang
+    </button>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-container">
+
+    <div class="about-text">
+      <h2>Tentang Kami</h2>
+      <p>
+        Dibuat penuh perhatian dengan bahan-bahan dan resep terpilih varian kue tart dan dessert premium Velvety dibuat sebagai mahakarya yang dipenuhi dengan kebahagiaan. Pesan sekarang untuk momen manis tak terlupakan!
+      </p>
+    </div>
+
+    <div class="about-img">
+      <img src="assets/images/misc/about.png" alt="About Image">
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="reviews">
+<div class="reviews-container">
+
+<h2>Customer Reviews</h2>
+<p>What people say about Velvety Shop</p>
+
+<div class="review-grid">
+
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>Cakenya enak banget, lembut dan tidak terlalu manis.</p>
+<h4>- Amanda Putri</h4>
+</div>
+
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>Packaging rapi dan rasanya premium banget.</p>
+<h4>- Rizky Pratama</h4>
+</div>
+
+<div class="review-card">
+<div class="stars">★★★★☆</div>
+<p>Enak, tapi pengiriman agak lama.</p>
+<h4>- Siti Nurhaliza</h4>
+</div>
+
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>Rotinya fresh banget.</p>
+<h4>- Michael Tan</h4>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- KOLOM 1 -->
+    <div class="footer-col">
+      <h3>VELVETY SHOP</h3>
+      <p>About us</p>
+      <p>Stores</p>
+      <p>Contact</p>
+    </div>
+
+    <!-- KOLOM 2 -->
+    <div class="footer-col">
+      <h3>HELP CENTER</h3>
+      <p>FAQ</p>
+      <p>Terms & Conditions</p>
+      <p>Privacy Policy</p>
+    </div>
+
+    <!-- KOLOM 3 -->
+    <div class="footer-col">
+      <h3>CONTACT US</h3>
+
+      <div class="footer-item">
+        <img src="assets/icons/wa.png">
+        <span>+62 831 5172 8404</span>
+      </div>
+
+      <div class="footer-item">
+        <img src="assets/icons/ig.png">
+        <span>@valvetyshop_</span>
+      </div>
+
+      <div class="footer-item">
+        <img src="assets/icons/meta.png">
+        <span>valvetyshop</span>
+      </div>
+
+      <h4 style="margin-top:15px;">Layanan Pengaduan Konsumen</h4>
+
+      <p>Email: marketing@valvetyshop.com</p>
+      <p>Direktorat Jenderal Perlindungan Konsumen dan Tertib Niaga</p>
+      <p>Kementerian Perdagangan Republik Indonesia</p>
+      <p>0831 5172 8404 (WhatsApp)</p>
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- POPUP INPUT -->
+<div id="buyModal" class="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeBuyModal()">✕</span>
+
+    <h3>Data Pembelian</h3>
+
+    <input type="text" id="custName" placeholder="Masukkan Nama">
+    <input type="text" id="custAddress" placeholder="Masukkan Alamat">
+
+    <button onclick="confirmBuy()" style="margin-top:10px;">
+      Lanjutkan
+    </button>
+  </div>
+</div>
+
+<script>
+
+// =======================
+// GLOBAL
+// =======================
+let selectedProduct = null;
+
+// LOGIN
+const user = localStorage.getItem("login");
+const usernameText = document.getElementById("usernameText");
+const logoutBtn = document.getElementById("logoutBtn");
+
+if(user){
+  usernameText.innerText = user;
+  logoutBtn.style.display = "flex";
+}
+
+// =======================
+// DATA PRODUK
+// =======================
+const products = [
+{name:"Pinky Cream Cherry Milk", price:50000, img:"Cake1.png"},
+{name:"Blushing Strawberry Cream", price:45500, img:"Cake2.png"},
+{name:"Gummy Tosca Mixed Flavour", price:42000, img:"Cake3.png"},
+{name:"Mystery Rose Choco", price:18000, img:"Cake4.png"},
+{name:"Mini Tutti Frutty", price:17500, img:"Cake5.png"},
+{name:"Raisin Bread", price:15000, img:"Cake6.png"},
+{name:"Pudding Mocca And Pudding Pelangi", price:215000, img:"Cake7.png"},
+{name:"Lapis Legit Pineapple", price:350000, img:"Cake8.png"},
+{name:"Lapis Legit", price:300000, img:"Cake9.png"},
+{name:"Lapis Legit Surabaya", price:360000, img:"Cake10.png"},
+{name:"Lapis Tikar", price:132000, img:"Cake11.png"},
+{name:"Pudding Orange", price:275000, img:"Cake12.png"},
+{name:"Puding Longan", price:275000, img:"Cake13.png"},
+{name:"Sweet Comb Bread", price:36000, img:"Cake14.png"},
+{name:"Cheese Cake", price:370000, img:"Cake15.png"},
+{name:"Sweet Cheese Bread", price:17000, img:"Cake16.png"},
+{name:"Smoked Beef Cheese Bread", price:19500, img:"Cake17.png"},
+{name:"Meisis Cream Bread", price:18500, img:"Cake18.png"}
+];
+
+// =======================
+// PAGINATION
+// =======================
+let currentPage = 1;
+const perPage = 6;
+
+function renderProducts(){
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+
+  let start = (currentPage-1)*perPage;
+  let end = start+perPage;
+
+  products.slice(start,end).forEach(p=>{
+    grid.innerHTML += `
+    <div class="card">
+      <img src="assets/images/products/${p.img}">
+      <img src="assets/icons/Icon Love without fill.png" class="love">
+      <h4>${p.name}</h4>
+      <p class="price">Rp${p.price.toLocaleString()}</p>
+      <button class="openModal">Order</button>
+    </div>`;
+  });
+
+  attachEvents();
+}
+
+function changePage(p){
+  currentPage = p;
+  renderProducts();
+
+  document.querySelectorAll(".page").forEach(e=>e.classList.remove("active"));
+  document.querySelectorAll(".page")[p-1].classList.add("active");
+}
+
+function prevPage(){ if(currentPage>1) changePage(currentPage-1); }
+function nextPage(){ if(currentPage<3) changePage(currentPage+1); }
+
+// =======================
+// EVENT
+// =======================
+function attachEvents(){
+
+  // LOVE ICON
+  document.querySelectorAll(".love").forEach(btn=>{
+    btn.onclick=function(){
+      if(this.classList.contains("active")){
+        this.src="assets/icons/Icon Love without fill.png";
+        this.classList.remove("active");
+      }else{
+        this.src="assets/icons/Icon Love with fill.png";
+        this.classList.add("active");
+      }
+    }
+  });
+
+  // ORDER BUTTON
+  document.querySelectorAll(".openModal").forEach(btn=>{
+    btn.onclick=function(){
+
+      if(!user){
+        document.getElementById("loginAlert").style.display="flex";
+        return;
+      }
+
+      const card = this.closest(".card");
+
+      selectedProduct = {
+        name: card.querySelector("h4").innerText,
+        price: parseInt(card.querySelector(".price").innerText.replace(/[^\d]/g, ""))
+      };
+
+      document.getElementById("buyModal").style.display = "flex";
+    }
+  });
+}
+
+// =======================
+// MODAL
+// =======================
+function closeBuyModal(){
+  document.getElementById("buyModal").style.display = "none";
+}
+
+function confirmBuy(){
+
+  let customer = document.getElementById("custName").value;
+  let address = document.getElementById("custAddress").value;
+
+  if(!customer || !address){
+    alert("Nama & alamat wajib diisi!");
+    return;
+  }
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let found = cart.find(p => p.name === selectedProduct.name);
+
+  if(found){
+    found.qty += 1;
+  }else{
+    cart.push({
+      name: selectedProduct.name,
+      price: selectedProduct.price,
+      qty: 1,
+      customer: customer,
+      address: address
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  closeBuyModal();
+  alert("Produk masuk ke cart!");
+}
+
+// =======================
+// SLIDER
+// =======================
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+function moveSlide(i){
+  slides[current].classList.remove("active");
+  dots[current].classList.remove("active");
+  current = i;
+  slides[current].classList.add("active");
+  dots[current].classList.add("active");
+}
+
+function closeLoginAlert(){
+  document.getElementById("loginAlert").style.display = "none";
+}
+
+function goToLogin(){
+  window.location.href = "account.html";
+}
+
+// =======================
+// INIT
+// =======================
+renderProducts();
+
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

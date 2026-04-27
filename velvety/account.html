@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Account - Velvety Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:'Inter',sans-serif;}
+
+.auth-wrapper {display:flex;height:100vh;}
+
+.left {
+  flex:1;
+  background:linear-gradient(135deg,#8B3A1F,#5a2a18);
+  display:flex;justify-content:center;align-items:center;
+  padding:60px;color:white;
+}
+
+.left-content {max-width:420px;}
+.left h1 {font-family:'Playfair Display';font-size:50px;}
+.left p {margin-top:20px;color:#eee;font-size:15px;}
+
+.right {
+  flex:1;background:#f5e1c8;
+  display:flex;justify-content:center;align-items:center;
+  position:relative;
+}
+
+.close-btn {
+  position:absolute;top:20px;right:25px;
+  width:42px;height:42px;background:white;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+.close-btn:hover {background:#FF3B3B;color:white;}
+
+.form-box {
+  width:360px;background:white;padding:30px;
+  border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+.input-group {position:relative;margin-bottom:12px;}
+.input-group i {
+  position:absolute;top:50%;left:12px;transform:translateY(-50%);
+}
+.input-group input {
+  width:100%;padding:13px 13px 13px 40px;
+  border-radius:10px;border:1px solid #ddd;
+}
+
+button {
+  width:100%;padding:13px;border:none;
+  background:#FF3B3B;color:white;border-radius:10px;cursor:pointer;
+}
+
+.link {margin-top:10px;font-size:13px;text-align:center;cursor:pointer;}
+.msg {font-size:13px;margin-top:10px;text-align:center;color:red;}
+.hidden {display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+<div class="left">
+  <div class="left-content">
+    <h1>Welcome to<br>Velvety Shop</h1>
+    <p>Login untuk menikmati pengalaman terbaik.</p>
+  </div>
+</div>
+
+<div class="right">
+
+<div class="close-btn" onclick="goBack()">✕</div>
+
+<div class="form-box">
+
+<!-- LOGIN -->
+<div id="loginBox">
+<h2>Login</h2>
+
+<div class="input-group">
+<i class="fa fa-user"></i>
+<input type="text" id="loginUser" placeholder="User ID">
+</div>
+
+<div class="input-group">
+<i class="fa fa-lock"></i>
+<input type="password" id="loginPass" placeholder="Password">
+</div>
+
+<button onclick="login()">Login</button>
+
+<div class="link" onclick="showRegister()">Register</div>
+<p class="msg" id="loginMsg"></p>
+</div>
+
+<!-- REGISTER -->
+<div id="registerBox" class="hidden">
+<h2>Register</h2>
+
+<div class="input-group">
+<input type="text" id="regUser" placeholder="User ID">
+</div>
+
+<div class="input-group">
+<input type="password" id="regPass" placeholder="Password">
+</div>
+
+<button onclick="register()">Register</button>
+
+<div class="link" onclick="showLogin()">Login</div>
+<p class="msg" id="regMsg"></p>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+/* SWITCH */
+function showRegister(){
+  loginBox.classList.add("hidden");
+  registerBox.classList.remove("hidden");
+}
+
+function showLogin(){
+  loginBox.classList.remove("hidden");
+  registerBox.classList.add("hidden");
+}
+
+/* BACK */
+function goBack(){
+  window.location.href="index.html";
+}
+
+/* REGISTER */
+function register(){
+  let user = regUser.value;
+  let pass = regPass.value;
+
+  if(!user || !pass){
+    regMsg.innerText="Isi semua!";
+    return;
+  }
+
+  if(localStorage.getItem(user)){
+    regMsg.innerText="User sudah ada!";
+    return;
+  }
+
+  localStorage.setItem(user, pass);
+  regMsg.innerText="Berhasil daftar!";
+}
+
+/* LOGIN */
+function login(){
+  let user = loginUser.value;
+  let pass = loginPass.value;
+
+  let saved = localStorage.getItem(user);
+
+  if(saved && saved === pass){
+    localStorage.setItem("login", user);
+    window.location.href="index.html";
+  }else{
+    loginMsg.innerText="Login gagal!";
+  }
+}
+
+</script>
+
+</body>
+</html>

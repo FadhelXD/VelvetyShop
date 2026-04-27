@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Orders - Velvety Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#8B3A1F;
+}
+
+.logo {
+  width: 160px;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px; /* SAMAIN */
+  background: #fff;   /* SAMAIN */
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* LINK BIASA */
+.navbar nav a {
+  text-decoration: none;
+  color: #000;
+  font-size: 15px;
+}
+
+/* ICON MENU (ACCOUNT & CART) */
+.nav-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ICON SIZE FIX */
+.nav-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* CONTAINER */
+.container{
+padding:50px 60px;
+color:white;
+}
+
+/* TITLE */
+.title{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.subtitle{
+margin-bottom:30px;
+color:#eee;
+}
+
+/* CARD */
+.card{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+transition:0.2s;
+}
+
+.card:hover{
+transform:translateY(-3px);
+}
+
+/* TEXT */
+.price{
+color:#FF3B3B;
+font-weight:bold;
+margin-top:5px;
+}
+
+.meta{
+font-size:13px;
+color:#666;
+margin-top:5px;
+}
+
+/* EMPTY */
+.empty{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+/* TOTAL */
+.total-box{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+margin-top:30px;
+}
+
+/* BUTTON */
+.btn{
+margin-top:15px;
+padding:12px 20px;
+background:#FF3B3B;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#cc2f2f;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+<img src="assets/images/misc/Logo Velvety Shop.png" class="logo">
+
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html#products">Order Online</a>
+
+<a href="account.html" class="nav-icon">
+<img src="assets/icons/user.png">
+<span id="usernameText">My Account</span>
+</a>
+
+<a href="cart.html" class="nav-icon">
+<img src="assets/icons/cart.png">
+<span>Cart</span>
+</a>
+<a href="logout.html" id="logoutBtn" class="nav-icon" style="display:none;">
+  <i class="fa-solid fa-right-from-bracket"></i>
+  <span>Logout</span>
+</a>
+</nav>
+</header>
+
+<!-- CONTENT -->
+<div class="container">
+
+<div class="title">🧾 Riwayat Pesanan</div>
+<div class="subtitle">Pesanan yang sudah kamu checkout</div>
+
+<div id="orderList"></div>
+
+<div id="totalBox"></div>
+
+</div>
+
+<script>
+
+// LOGIN INFO
+const user = localStorage.getItem("login");
+if(user){
+document.getElementById("usernameText").innerText = user;
+document.getElementById("logoutBtn").style.display = "flex";
+}
+
+// AMBIL DATA ORDER
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+const list = document.getElementById("orderList");
+const totalBox = document.getElementById("totalBox");
+
+if(orders.length === 0){
+
+list.innerHTML = `
+<div class="empty">
+<p>Belum ada pesanan 😢</p>
+<a href="index.html">
+<button class="btn">Belanja Sekarang</button>
+</a>
+</div>
+`;
+
+}else{
+
+let total = 0;
+
+orders.forEach(item => {
+
+let subtotal = item.price * item.qty;
+total += subtotal;
+
+list.innerHTML += `
+<div class="card">
+<h3>${item.name}</h3>
+
+<p><b>Nama:</b> ${item.customer}</p>
+<p><b>Alamat:</b> ${item.address}</p>
+<p><b>Qty:</b> ${item.qty}</p>
+
+<p class="price">Rp ${subtotal.toLocaleString()}</p>
+
+<p class="meta">Status: <b>Berhasil</b></p>
+<p class="meta">Tanggal: ${new Date().toLocaleString()}</p>
+</div>
+`;
+
+});
+
+totalBox.innerHTML = `
+<div class="total-box">
+<h2>Total Belanja: Rp ${total.toLocaleString()}</h2>
+</div>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
