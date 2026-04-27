@@ -1,0 +1,781 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #8B3A1F;
+  font-family: 'Inter', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 80px;
+  background: #E6E6E6;
+}
+
+.logo {
+  width: 160px;
+}
+
+.navbar nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+/* ICON NAVBAR */
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ukuran icon kamu */
+.icon-account {
+  width: 17px;
+  height: auto;
+}
+
+.icon-cart {
+  width: 20px;
+  height: auto;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 50px 180px;
+  background: #f5e1c800;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1000px;
+  background: url("assets/images/misc/Vector 1.png") no-repeat bottom;
+  background-size: cover;
+  z-index: 1;
+}
+
+.hero-text,
+.hero-img {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  margin: 15px 0 20px;
+  color: #555;
+}
+
+.specials {
+  text-align: center;
+  padding: 60px 20px;
+  color: white;
+}
+
+.specials h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  text-align: center; /* paksa center */
+}
+
+.specials p {
+  text-align: center;
+}
+
+/* BUTTON */
+.btn-outline {
+  border: 2px solid #FF3B3B;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.btn-outline:hover {
+  background: #FF3B3B;
+  color: white;
+}
+
+.btn-primary {
+  background: #FF3B3B;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #cc2f2f;
+  transform: scale(1.05);
+}
+
+.hero-img img {
+  width: 500px;
+}
+
+/* SLIDER WRAPPER */
+.slider {
+  position: relative;
+  width: 95%;
+  max-width: 1200px;
+  height: 500px; /* KUNCI supaya tidak nabrak */
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 25px;
+  border: 3px solid black;
+}
+
+/* SEMUA SLIDE DI-TUMPUK */
+.slide {
+  position: absolute;   /* PENTING */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* YANG AKTIF SAJA MUNCUL */
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* DOT */
+.slider-pagination {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* DOT */
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* ACTIVE */
+.dot.active {
+  background: #FF3B3B;
+  transform: scale(1.3);
+}
+
+/* HOVER */
+.dot:hover {
+  background: white;
+}
+
+/* ANIMASI */
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* PRODUCTS */
+.products {
+  padding: 50px;
+  text-align: center;
+  color: white;
+}
+
+.products h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 240px);
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* CARD */
+.card {
+  background: #E7A9B5;
+  padding: 20px;
+  border-radius: 25px;
+  border: 2px solid black;
+  position: relative;
+  transition: 0.3s;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.product-img {
+  width: 100%;
+}
+
+/* LOVE */
+.love {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.love:hover {
+  transform: scale(1.2);
+}
+
+/* ===== FIX UTAMA (HARGA KE BAWAH) ===== */
+.card h4 {
+  font-size: 14px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.card p {
+  margin-top: auto;       /* dorong ke bawah */
+  margin-bottom: 12px;    /* jarak dari tombol */
+  color: red;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* BUTTON */
+.card button {
+  width: 100%;
+  padding: 10px;
+  background: #FF3B3B;
+  border: none;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card button:hover {
+  background: #cc2f2f;
+  transform: scale(1.05);
+}
+
+/* BACKDROP BLUR MODERN */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* MODAL BOX PREMIUM */
+#orderModal .modal-box {
+  width: 850px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  animation: popUp 0.35s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ANIMASI */
+@keyframes popUp {
+  from {
+    transform: translateY(30px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* GRID LAYOUT */
+.modal-box {
+  position: relative;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT IMAGE */
+.modal-left {
+  background: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.modal-left img {
+  width: 100%;
+  max-width: 320px;
+  object-fit: contain;
+}
+
+/* RIGHT SIDE */
+.modal-right {
+  padding: 40px;
+}
+
+.modal-right h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+.modal-right h3 {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.price {
+  color: #FF3B3B;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* FORM */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #FF3B3B;
+  box-shadow: 0 0 0 2px rgba(255,59,59,0.1);
+}
+
+/* BUTTON */
+.btn-checkout {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #FF3B3B;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-checkout:hover {
+  background: #cc2f2f;
+  transform: translateY(-2px);
+}
+
+/* CLOSE BUTTON */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 26px;
+  cursor: pointer;
+  color: #333;
+  z-index: 10;
+  font-weight: 600;
+  opacity: 0.7;
+  transition: 0.2s;
+}
+
+/* ===== PAGINATION (CIRCLE MODERN) ===== */
+.pagination {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.page {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  color: white;
+
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.page:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.page.active {
+  background: #FF3B3B;
+  transform: scale(1.1);
+}
+
+/* tombol panah */
+.page-btn {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.page-btn:hover {
+  background: #FF3B3B;
+}
+
+/* ABOUT UPDATE */
+.about {
+  padding: 80px 100px;
+  color: white;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+}
+
+.about-text p {
+  margin-top: 15px;
+  line-height: 1.6;
+  color: #eee;
+}
+
+.about-img img {
+  width: 575px;
+  height: 434px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.about h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+}
+
+.about p {
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+/* REVIEW SECTION */
+.reviews {
+  padding: 80px 0;
+  text-align: center;
+  color: white;
+
+  background: linear-gradient(
+    to bottom,
+    #5a2a18,
+    #3b1b10
+  );
+
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+.reviews-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.reviews h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+}
+
+.reviews p {
+  margin-top: 10px;
+  color: #eee;
+}
+
+/* GRID */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+/* CARD */
+.review-card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  transition: 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.15);
+}
+
+/* STARS */
+.stars {
+  color: gold;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* COMMENT */
+.comment {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  color: #f1f1f1;
+}
+
+.review-card h4 {
+  font-size: 13px;
+  color: #ddd;
+}
+
+/* FOOTER */
+.footer {
+  background: #0b0b0b;
+  color: white;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  padding: 60px 0;
+  margin-bottom: 0;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+/* KOLOM */
+.footer-col {
+  flex: 1;
+}
+
+.footer-col h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.footer-col h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.footer-col p {
+  margin: 8px 0;
+  color: #ccc;
+  cursor: pointer;
+}
+
+/* ICON + TEXT */
+.footer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.footer-item img {
+  width: 20px; /* dari 35 diperkecil biar proporsional */
+  height: 20px;
+}
+
+.footer-col p:hover {
+  color: white;
+}
+
+.footer-item:hover span {
+  color: #FF3B3B;
+}
+
+#loginAlert {
+  z-index: 99999;
+}
+
+#orderModal {
+  z-index: 999;
+}
+
+#loginAlert .modal-box {
+  width: 320px;
+  padding: 25px;
+
+  background: #fff;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  text-align: center;
+  position: relative;
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* TEXT FIX */
+#loginAlert h2 {
+  font-size: 18px;
+  color: #000;
+}
+
+#loginAlert p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* button */
+#loginAlert .btn-primary {
+  margin: 5px 0 0;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+/* close */
+#loginAlert .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* FIX TOTAL MODAL LOGIN */
+#loginAlert {
+  display: none; /* default hidden */
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  
+  justify-content: center;
+  align-items: center;
+}
+
+#loginAlert.show {
+  display: flex;
+}
+
+#loginAlert .modal-box {
+  width: 320px;          /* FIX ukuran */
+  padding: 25px;
+
+  background: #fff;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  text-align: center;
+  position: relative;
+}
